@@ -29,6 +29,7 @@ if($num > 0) {
 
         $applied_item = array(
             'id' => $id,
+            'company_id' => $company_id,
             'job_name' => $job_name,
             'discription' => $discription,
             'requirements' => $requirements

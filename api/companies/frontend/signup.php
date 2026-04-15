@@ -39,7 +39,7 @@
         <div class="form-item log-in">
           <div class="table">
             <div class="table-cell">
-              <form action="http://recruitment.com/api/companies/signup.php" method="POST">
+              <form action="/api/companies/signup.php" method="POST">
                 <input name="name" placeholder="company name" type="text" />
                 <input name="email" placeholder="email" type="email" />
                 <input name="password" placeholder="password" type="password" />

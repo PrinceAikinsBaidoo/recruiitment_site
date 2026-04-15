@@ -10,4 +10,4 @@ unset($_SESSION["LOGIN"]);
 
 session_destroy();
 
-header('location: http://www.recruitment.com/api/applicants/frontend/login.php?success=Status changed please login again');
+header('location: /api/applicants/frontend/login.php?success=Status changed please login again');

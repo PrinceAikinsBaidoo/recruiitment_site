@@ -6,7 +6,7 @@ error_reporting(-1);
 session_start();
 //Check if user is logged in, if not then redirect to login page
 if (!isset($_SESSION["LOGIN"]) || $_SESSION["LOGIN"] !== 'true') {
-    header("Location: http://www.recruitment.com/api/applicants/frontend/login.php");
+    header('Location: /api/applicants/frontend/login.php');
     die();
 }
 ?>
@@ -30,7 +30,7 @@ if (!isset($_SESSION["LOGIN"]) || $_SESSION["LOGIN"] !== 'true') {
         </div>
         <div id="links">
             <div class="link">
-                <a href="http://www.recruitment.com/api/applicants/toggleStatus.php?id=<?php echo $_SESSION['applicant_id']; ?>">toggleAccountStatus</a>   
+                <a href="/api/applicants/toggleStatus.php?id=<?php echo $_SESSION['applicant_id']; ?>">toggleAccountStatus</a>   
             </div>
             <div class="link">
                 <a href="">Upload CV</a>
@@ -39,14 +39,14 @@ if (!isset($_SESSION["LOGIN"]) || $_SESSION["LOGIN"] !== 'true') {
                 <a href="">Jobs Applied</a>
             </div>
             <div class="link">
-                <a href="http://www.recruitment.com/api/applicants/logout.php">Logout</a>
+                <a href="/api/applicants/logout.php">Logout</a>
             </div>
         </div>
     </header>
     <article id="article"></article>
 
         <script>
-        fetch("http://www.recruitment.com/api/applicants/get_jobs.php", {
+        fetch("/api/applicants/get_jobs.php", {
             method: 'GET',
         })
         .then((res) => {
@@ -54,6 +54,7 @@ if (!isset($_SESSION["LOGIN"]) || $_SESSION["LOGIN"] !== 'true') {
         })
         .then((data) => {
             const article = document.querySelector('#article');
+            if (!data.data) return;
             data.data.forEach(element => {
                 const _data = `
                     <tile>
@@ -62,13 +63,28 @@ if (!isset($_SESSION["LOGIN"]) || $_SESSION["LOGIN"] !== 'true') {
                         <p class="discription">${element.discription}</p>
                         <div class="combined">
                             <button class="btn">More Info</button>
-                            <a href="http://www.recruitment.com/api/applicant/apply.php?applicant_id=<?php echo $_SESSION['applicant_id']; ?>&id=${element.id}" class="btn">Apply</a>
+                            <button type="button" class="btn apply-btn" data-company-id="${element.company_id}">Apply</button>
                         </div>
                     </tile>
                 `;
                 article.innerHTML += _data;
             });
-
+            document.querySelectorAll('.apply-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const companyId = btn.getAttribute('data-company-id');
+                    fetch('/api/applicants/job_apply.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            applicant_id: <?php echo (int) $_SESSION['applicant_id']; ?>,
+                            company_id: parseInt(companyId, 10)
+                        })
+                    }).then(r => {
+                        if (r.status === 201) alert('Application submitted');
+                        else alert('Could not apply (check login / duplicate application)');
+                    }).catch(() => alert('Network error'));
+                });
+            });
         })
     </script>
     

@@ -6,7 +6,7 @@ error_reporting(-1);
 session_start();
 //Check if user is logged in, if not then redirect to login page
 if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
-    header("Location: http://www.recruitment.com/api/companies/frontend/login.php");
+    header('Location: /api/companies/frontend/login.php');
     exit;
 }
 ?>
@@ -30,13 +30,13 @@ if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
         </div>
         <div id="links">
             <div class="link">
-                <a href="http://www.recruitment.com/api/companies/toggleStatus.php?id=<?php echo $_SESSION['id']; ?>">toggleAccountStatus</a>
+                <a href="/api/companies/toggleStatus.php?id=<?php echo $_SESSION['id']; ?>">toggleAccountStatus</a>
             </div>
             <div class="link">
                 <a href="./post_jobs.php">Post Job</a>
             </div>
             <div class="link">
-                <a href="http://www.recruitment.com/api/companies/logout.php">Logout</a>
+                <a href="/api/companies/logout.php">Logout</a>
             </div>
         </div>
     </header>
@@ -84,7 +84,7 @@ if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
 
         const result = JSON.stringify(data);
         console.log(result);
-        fetch('http://recruitment.com/api/companies/post_jobs.php', {
+        fetch('/api/companies/post_jobs.php', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -98,8 +98,7 @@ if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
             .then((data) => {
                 alert(data.message);
                 if (status == 200) {
-                    location.href =
-                        'ttp://recruitment.com/api/companies/frontend/homepage.php';
+                    location.href = '/api/companies/frontend/homepage.php';
                 }
             })
             .catch((err) => {

@@ -1,0 +1,40 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: recruitment_site
+      MYSQL_USER: recruitment
+      MYSQL_PASSWORD: recruitment
+      MYSQL_ROOT_PASSWORD: root_local_dev_only
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./recruitment_site.sql:/docker-entrypoint-initdb.d/01-recruitment_site.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot_local_dev_only"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+
+  web:
+    build: .
+    # Host port (left) — default 8081 to avoid clashing with other apps on 8080
+    ports:
+      - "${HOST_WEB_PORT:-8081}:8080"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: recruitment_site
+      DB_USER: recruitment
+      DB_PASS: recruitment
+    command: >
+      php -S 0.0.0.0:8080 -t /var/www/html
+
+volumes:
+  mysql_data:

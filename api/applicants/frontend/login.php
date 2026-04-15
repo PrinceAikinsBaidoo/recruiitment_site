@@ -32,7 +32,7 @@
         <div class="form-item log-in">
           <div class="table">
             <div class="table-cell">
-              <form action="http://recruitment.com/api/applicants/login.php" method="POST">
+              <form action="/api/applicants/login.php" method="POST">
                 <input name="email" placeholder="email" type="text" />
                 <input name="password" placeholder="password" type="password" />
                 <input class="btn" type="submit" value="Login" href="#">
